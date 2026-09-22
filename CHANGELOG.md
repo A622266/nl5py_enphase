@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 ### Changes
+-`load_license()` now accepts no argument and falls back to the
+ `NL5_LICENSE_PATH` environment variable, so a single shared license file
+ can be used across projects without copying it into each one
 ### Added
 -Add support for methods simulate_interval, continue_interval, and get_last_data with associated pytests
 

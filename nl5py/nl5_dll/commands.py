@@ -18,7 +18,16 @@ import ctypes as ct
 from . import nl5_lib
 
 
-def load_license(filepath):
+def load_license(filepath=None):
+    if filepath is None:
+        filepath = os.environ.get("NL5_LICENSE_PATH")
+        if filepath is None:
+            raise ValueError(
+                "No filepath given and NL5_LICENSE_PATH is not set. Either "
+                "pass a path explicitly or set the NL5_LICENSE_PATH "
+                "environment variable to your nl5.nll file."
+            )
+
     return_code = NL5_GetLicense(filepath.encode())
 
     # if return_code!=0, there was an issue with the license, so read

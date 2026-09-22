@@ -11,11 +11,20 @@ NL5 DLL can be used without a license, but will be limited to 20 components for 
 Exception: NL5_Simulate: Too many components for Demo version
 ```
 
-There are two ways to include a license file.  Either simple place an nl5.nll file in the same directory as the schematic file you are loading/simulating, or use the `load_license()` function.
+There are a few ways to include a license file. Either simply place an nl5.nll file in the same directory as the schematic file you are loading/simulating, or use the `load_license()` function.
 
 ```python
 from nl5py import load_license
 license_info = load_license("nl5.nll")
+```
+
+If you keep a single shared license file rather than copying it into every
+project, set the `NL5_LICENSE_PATH` environment variable to its path and call
+`load_license()` with no argument — it falls back to that variable.
+
+```python
+from nl5py import load_license
+license_info = load_license()  # uses NL5_LICENSE_PATH
 ```
 
 ## Loading a Schematic
