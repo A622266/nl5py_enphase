@@ -28,6 +28,9 @@ def load_license(filepath=None):
                 "environment variable to your nl5.nll file."
             )
 
+    if not Path(filepath).is_file():
+        raise FileNotFoundError(f"License file not found: {filepath}")
+
     return_code = NL5_GetLicense(filepath.encode())
 
     # if return_code!=0, there was an issue with the license, so read

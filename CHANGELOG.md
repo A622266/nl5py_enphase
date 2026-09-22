@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Fixed
 ### Changes
+### Added
+
+## v0.2.0
+
+### Fixed
+-`load_license()` now raises `FileNotFoundError` when the given path does
+ not exist instead of silently succeeding; needed because the bundled NL5
+ DLL update (below) stopped reporting an error for a missing license file
+### Changes
+-Update bundled NL5 DLL from 3.15.69.28 (10/28/2024) to 4.5.12 (08/08/2026)
+ across Windows, Linux (RHEL/Ubuntu), and macOS (x64/arm64)
 -`load_license()` now accepts no argument and falls back to the
  `NL5_LICENSE_PATH` environment variable, so a single shared license file
  can be used across projects without copying it into each one
