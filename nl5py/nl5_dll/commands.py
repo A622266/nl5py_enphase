@@ -68,6 +68,18 @@ def NL5_Open(name):
     return nl5_lib.NL5_Open(name)
 
 
+def NL5_NewNetlist():
+    nl5_lib.NL5_NewNetlist.argtypes = []
+    nl5_lib.NL5_NewNetlist.restype = ct.c_int
+    return nl5_lib.NL5_NewNetlist()
+
+
+def NL5_ConvertToNetlist(ncir):
+    nl5_lib.NL5_ConvertToNetlist.argtypes = [ct.c_int]
+    nl5_lib.NL5_ConvertToNetlist.restype = ct.c_int
+    return nl5_lib.NL5_ConvertToNetlist(ncir)
+
+
 def NL5_Close(ncir):
     nl5_lib.NL5_Close.argtypes = [ct.c_int]
     nl5_lib.NL5_Close.restype = ct.c_int
@@ -140,6 +152,48 @@ def NL5_SetParamText(ncir, npar, text):
     return nl5_lib.NL5_SetParamText(ncir, npar, text)
 
 
+def NL5_AddCmp(ncir, cmp_type, name):
+    nl5_lib.NL5_AddCmp.argtypes = [ct.c_int, ct.c_char_p, ct.c_char_p]
+    nl5_lib.NL5_AddCmp.restype = ct.c_int
+    return nl5_lib.NL5_AddCmp(ncir, cmp_type, name)
+
+
+def NL5_DeleteCmp(ncir, name):
+    nl5_lib.NL5_DeleteCmp.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_DeleteCmp.restype = ct.c_int
+    return nl5_lib.NL5_DeleteCmp(ncir, name)
+
+
+def NL5_DisableCmp(ncir, name):
+    nl5_lib.NL5_DisableCmp.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_DisableCmp.restype = ct.c_int
+    return nl5_lib.NL5_DisableCmp(ncir, name)
+
+
+def NL5_EnableCmp(ncir, name):
+    nl5_lib.NL5_EnableCmp.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_EnableCmp.restype = ct.c_int
+    return nl5_lib.NL5_EnableCmp(ncir, name)
+
+
+def NL5_SetCmpState(ncir, name, state):
+    nl5_lib.NL5_SetCmpState.argtypes = [ct.c_int, ct.c_char_p, ct.c_int]
+    nl5_lib.NL5_SetCmpState.restype = ct.c_int
+    return nl5_lib.NL5_SetCmpState(ncir, name, state)
+
+
+def NL5_AddVar(ncir, name):
+    nl5_lib.NL5_AddVar.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_AddVar.restype = ct.c_int
+    return nl5_lib.NL5_AddVar(ncir, name)
+
+
+def NL5_DeleteVar(ncir, name):
+    nl5_lib.NL5_DeleteVar.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_DeleteVar.restype = ct.c_int
+    return nl5_lib.NL5_DeleteVar(ncir, name)
+
+
 def NL5_GetTracesSize(ncir):
     nl5_lib.NL5_GetTracesSize.argtypes = [ct.c_int]
     nl5_lib.NL5_GetTracesSize.restype = ct.c_int
@@ -204,6 +258,12 @@ def NL5_DeleteTrace(ncir, ntrace):
     nl5_lib.NL5_DeleteTrace.argtypes = [ct.c_int, ct.c_int]
     nl5_lib.NL5_DeleteTrace.restype = ct.c_int
     return nl5_lib.NL5_DeleteTrace(ncir, ntrace)
+
+
+def NL5_DeleteAllTraces(ncir):
+    nl5_lib.NL5_DeleteAllTraces.argtypes = [ct.c_int]
+    nl5_lib.NL5_DeleteAllTraces.restype = ct.c_int
+    return nl5_lib.NL5_DeleteAllTraces(ncir)
 
 
 def NL5_SetStep(ncir, step):
@@ -394,15 +454,21 @@ def NL5_AddFuncACTrace(ncir, name):
     return nl5_lib.NL5_AddFuncACTrace(ncir, name)
 
 
-def NL5_AddZACTrace(ncir):
-    nl5_lib.NL5_AddZACTrace.argtypes = [ct.c_int]
+def NL5_AddZACTrace(ncir, name):
+    nl5_lib.NL5_AddZACTrace.argtypes = [ct.c_int, ct.c_char_p]
     nl5_lib.NL5_AddZACTrace.restype = ct.c_int
-    return nl5_lib.NL5_AddZACTrace(ncir)
+    return nl5_lib.NL5_AddZACTrace(ncir, name)
+
+
+def NL5_AddYACTrace(ncir, name):
+    nl5_lib.NL5_AddYACTrace.argtypes = [ct.c_int, ct.c_char_p]
+    nl5_lib.NL5_AddYACTrace.restype = ct.c_int
+    return nl5_lib.NL5_AddYACTrace(ncir, name)
 
 
 def NL5_AddGammaACTrace(ncir):
     nl5_lib.NL5_AddGammaACTrace.argtypes = [ct.c_int]
-    nl5_lib.AddGammaACTrace.restype = ct.c_int
+    nl5_lib.NL5_AddGammaACTrace.restype = ct.c_int
     return nl5_lib.NL5_AddGammaACTrace(ncir)
 
 
@@ -428,6 +494,36 @@ def NL5_GetACTrace(ncir, name):
     nl5_lib.NL5_GetACTrace.argtypes = [ct.c_int, ct.c_char_p]
     nl5_lib.NL5_GetACTrace.restype = ct.c_int
     return nl5_lib.NL5_GetACTrace(ncir, name)
+
+
+def NL5_GetACTracesSize(ncir):
+    nl5_lib.NL5_GetACTracesSize.argtypes = [ct.c_int]
+    nl5_lib.NL5_GetACTracesSize.restype = ct.c_int
+    return nl5_lib.NL5_GetACTracesSize(ncir)
+
+
+def NL5_GetACTraceAt(ncir, index):
+    nl5_lib.NL5_GetACTraceAt.argtypes = [ct.c_int, ct.c_int]
+    nl5_lib.NL5_GetACTraceAt.restype = ct.c_int
+    return nl5_lib.NL5_GetACTraceAt(ncir, index)
+
+
+def NL5_GetACTraceName(ncir, ntrace, name, length):
+    nl5_lib.NL5_GetACTraceName.argtypes = [ct.c_int, ct.c_int, ct.c_char_p, ct.c_int]
+    nl5_lib.NL5_GetACTraceName.restype = ct.c_int
+    return nl5_lib.NL5_GetACTraceName(ncir, ntrace, name, length)
+
+
+def NL5_DeleteACTrace(ncir, ntrace):
+    nl5_lib.NL5_DeleteACTrace.argtypes = [ct.c_int, ct.c_int]
+    nl5_lib.NL5_DeleteACTrace.restype = ct.c_int
+    return nl5_lib.NL5_DeleteACTrace(ncir, ntrace)
+
+
+def NL5_DeleteAllACTraces(ncir):
+    nl5_lib.NL5_DeleteAllACTraces.argtypes = [ct.c_int]
+    nl5_lib.NL5_DeleteAllACTraces.restype = ct.c_int
+    return nl5_lib.NL5_DeleteAllACTraces(ncir)
 
 
 def NL5_GetACDataSize(ncir, ntrace):

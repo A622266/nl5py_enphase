@@ -8,8 +8,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [Unreleased]
 
 ### Fixed
+-`add_gamma_trace()` no longer raises `AttributeError`
+-`add_z_trace()` now passes the component name the DLL expects; it takes an
+ optional Z-meter name
 ### Changes
+-`delete_trace`, `clear_traces`, `delete_ac_trace` and `clear_ac_traces` raise
+ an exception on netlists, where the DLL either crashes or deletes nothing
 ### Added
+-Add low-level wrappers for the netlist, variable, component state, Y trace and
+ trace management DLL functions
+-Add `Schematic` methods to create, convert and edit netlists, set component
+ states, add variables, add Y traces, and manage AC traces
 
 ## v0.2.0
 

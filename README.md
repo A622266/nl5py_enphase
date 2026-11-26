@@ -72,6 +72,80 @@ commands = ['C1.PWL = "1, 1, 2"', "C2 = 2"]
 schematic.set_text("X1.Cmd", ",".join(commands))
 ```
 
+## Netlists
+A drawn schematic only allows parameter changes. An NL5 netlist also lets you add, delete and reconnect components, so you can build a circuit entirely from Python.
+
+```python
+from nl5py import Schematic
+
+schematic = Schematic.new()
+schematic.add_component("V_V", "V1", nodes=(1, 0), V=1)
+schematic.add_component("R_R", "R1", nodes=(1, 2), R=1e3)
+schematic.add_component("C_C", "C1", nodes=(2, 0), C=1e-6, IC=0)
+
+schematic.add_trace("V(C1)")
+schematic.simulate_transient(screen=5e-3, step=1e-6)
+data = schematic.get_data()
+
+schematic.saveas("rc_net.nl5")
+```
+
+`add_component` takes the netlist type, a name, one node number for each pin, an optional `model` (such as `"Step"`) and any component parameters. Numbers are set as values, and strings are set as text (for formulas and list entries). If any step fails, the component is not added.
+
+If `IC` is left blank, as it is by default, a capacitor does not necessarily start at 0 V. Set `IC=0` if it should.
+
+### Component Types and Pin Order
+To find a component type name, view a schematic that uses it as an NL5 netlist, in the NL5 program or by calling `convert_to_netlist()` and `saveas()` and opening the file in a text editor.
+
+| Type    | Component      | Pin order                                |
+| ------- | -------------- | ---------------------------------------- |
+| "R_R"   | Resistor       | two pins                                 |
+| "C_C"   | Capacitor      | two pins                                 |
+| "L_L"   | Inductor       | two pins                                 |
+| "V_V"   | Voltage source | positive, negative                       |
+| "I_I"   | Current source | current is driven out of the first pin   |
+| "D_D"   | Diode          | anode, cathode                           |
+| "label" | Label          | one pin                                  |
+
+For other components, check the pin order against a converted schematic.
+
+### Editing a Netlist
+
+```python
+schematic.get_nodes("R1")                    # (1, 2)
+schematic.set_nodes("R1", (1, 3))
+schematic.delete_component("R1")
+
+schematic.add_variable("k", 2000)            # a number, or the text of a formula
+schematic.delete_variable("k")
+```
+
+Component states also work on drawn schematics.
+
+```python
+schematic.set_component_state("R1", "short")  # "normal", "short" or "open"
+schematic.disable_component("R1")
+schematic.enable_component("R1")
+```
+
+### Converting a Drawn Schematic
+
+```python
+schematic = Schematic("analog.nl5")
+schematic.convert_to_netlist()
+schematic.saveas("analog_netlist.nl5")
+```
+
+A netlist has no wires or component placement. The DLL's save function always writes to the file that was originally opened, even after `saveas`, so `save()` is disabled after a conversion to protect your drawing. Use `saveas()` instead.
+
+### Netlist Limitations
+These apply to the bundled NL5 DLL (4.5 builds) and were found by testing the Linux libraries.
+
+* **Traces cannot be deleted.** Deleting a single trace either crashes Python with a segmentation fault or reports success without deleting it, and deleting all traces reports success without deleting them. `delete_trace`, `clear_traces`, `delete_ac_trace` and `clear_ac_traces` raise an exception on netlists. Delete traces before converting, or build a new netlist.
+* **A component with a V, I or P trace cannot be deleted**, because simulating with the leftover trace can crash Python. `delete_component` raises an exception instead.
+* The low-level `NL5_Delete...` functions have none of these protections.
+* The NL5 DLL manual states that netlists cannot be saved with simulation data.
+
 ## Transient Simulations
 
 Before a transient simulation is run, the user must ensure that the circuit includes all the traces (voltages, currents, powers, etc) that they want to observe.  Traces can be added programmatically using the `add_trace` method.
@@ -178,6 +252,10 @@ print(data.head())
 1599.519904  0.025496  178.595105       0.025496  178.595105
 1799.359872  0.032566  178.419447       0.032566  178.419447
 ```
+
+You can list AC traces with `get_ac_trace_names`, and on drawn schematics remove them with `delete_ac_trace` or `clear_ac_traces`.
+
+`add_z_trace(name)` and `add_y_trace(name)` add impedance and admittance traces for the Z-meter component `name`. If no name is given, the trace is for the AC source, and the DLL leaves it unnamed, so its data cannot currently be read by name.
 
 ## Working with Filters
 The [scipy.signal](https://scipy.org/) library has many powerful filtering functions.  These produce the transfer function coefficients that can be used with the F(s) and F(z) function components in NL5.  The method 'load_filter_params' is used to assign the numerators coefficients (the b's) and the denominator coefficients (the a's) to the NL5 component F(s) or F(z).  At present, only the 'ba' output format is supported.  'zpk' and 'sos' output formats are not directly supported.
