@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Changes
+-Update bundled NL5 DLL from 4.5.12 to 4.7.17 (fixes Touchstone file reading:
+ real part of each data pair and the S12/S21 order)
+
 ### Fixed
 -`add_gamma_trace()` no longer raises `AttributeError`
 -`add_z_trace()` now passes the component name the DLL expects; it takes an

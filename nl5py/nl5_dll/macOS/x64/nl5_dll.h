@@ -73,7 +73,8 @@ IMP_EXP int NL5_Start(int ncir);
 IMP_EXP int NL5_Simulate(int ncir, double interval);
 IMP_EXP int NL5_SimulateInterval(int ncir, double interval);
 IMP_EXP int NL5_SimulateStep(int ncir);
-IMP_EXP int NL5_SaveIC(int ncir);
+IMP_EXP int NL5_SaveIC(int ncir);  
+IMP_EXP int NL5_SaveAsWithIC(int ncir, char* name);
 
 IMP_EXP int NL5_GetInput(int ncir, char* name);
 IMP_EXP int NL5_SetInputValue(int ncir, int nin, double v);
